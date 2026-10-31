@@ -9,7 +9,7 @@ const EMAIL = "keanu.plysier@gmail.com";
 
 
 const LINKS = [
-    { label: "Behance", href: "https://www.behance.net/keanuplysier1?tracking_source=search_projects%7Ckeanu+Plysier" },
+    { label: "Behance", href: "https://www.behance.net/keanuplysier" },
     { label: "Figma", href: "https://help.figma.com/hc/en-us/profiles/44389774340759-Keanu-plysier?filter_by=activities" },
 ];
 
