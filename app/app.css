@@ -1157,3 +1157,9 @@
     display: none;
   }
 }
+
+.column{
+  display: flex;
+  flex-direction: column;
+  text-transform: uppercase;
+}

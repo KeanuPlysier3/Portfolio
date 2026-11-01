@@ -10,7 +10,6 @@ const EMAIL = "keanu.plysier@gmail.com";
 
 const LINKS = [
     { label: "Behance", href: "https://www.behance.net/keanuplysier" },
-  
 ];
 
 export default function Contact() {

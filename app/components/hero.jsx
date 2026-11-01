@@ -48,7 +48,11 @@ export default function Hero() {
                 
 
                 <div className="hero__subtext-container-bottom">
-                    <p className="hero__subtext">//Looking for internship opportunities from 15.02 until 21.05.2027</p>
+                    <div className="column">
+                        <p className="hero__subtext">//INTERN AT THINLINE GHENT</p>
+                        <p className="hero__subtext">//3RD YEAR STUDENT @ DEVINE HOWEST KORTRIJK"</p>
+                    </div>
+                    
                     <p className="hero__subtext"><a href="#about">scroll</a></p>
                 </div>
 
