@@ -6,7 +6,7 @@ import CodeText from './CodeText.vue'
 <template>
   <section id="projectTransition" class="projects-transition">
     <CodeText class="projects-transition__code" align="right" position="right" />
-    <BlurTitle class="projects-transition__title" title1="My" title2="Work" />
+    <BlurTitle class="projects-transition__title" tag="h2" title1="My" title2="Work" />
   </section>
 </template>
 

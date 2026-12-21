@@ -63,7 +63,7 @@ onMounted(centreActive)
     <div class="skill-toggler__frame">
       <div ref="scroller" class="skill-toggler__scroller">
         <div v-for="group in SKILL_LIST" :key="group.title" class="skill-toggler__group">
-          <h4 class="skill-toggler__group-title">{{ group.title }}</h4>
+          <h3 class="skill-toggler__group-title">{{ group.title }}</h3>
           <ul class="skill-toggler__list">
             <li v-for="skill in group.skills" :key="skill.title" class="skill-toggler__item">
               <button

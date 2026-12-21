@@ -3,7 +3,7 @@ import Sun from './Sun.vue'
 </script>
 
 <template>
-  <nav class="nav">
+  <nav class="nav" aria-label="Main">
     <ul class="nav__list">
       <li class="nav__item" data-reveal>
         <a class="nav__link nav__link--active" href="#about">About me</a>

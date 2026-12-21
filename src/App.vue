@@ -5,6 +5,8 @@ import AboutMe from './components/AboutMe.vue'
 import Skills from './components/skills.vue'
 import MyProjectsTransition from './components/MyProjectsTransition.vue'
 import Development from './components/Development.vue'
+import SmallProjects from './components/SmallProjects.vue'
+import Motion from './components/Motion.vue'
 import { onMounted, onBeforeUnmount } from 'vue'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -81,6 +83,8 @@ onBeforeUnmount(unmountReveal)
     <Skills />
     <MyProjectsTransition />
     <Development />
+    <SmallProjects />
+    <Motion />
   </main>
 </template>
 

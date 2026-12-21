@@ -3,17 +3,19 @@
 const props = defineProps({
   title1: { type: String, default: '' },
   title2: { type: String, default: '' },
+  // HEADING LEVEL
+  tag: { type: String, default: 'h1' },
 })
 </script>
 
 <template>
-  <h1 class="title">
+  <component :is="props.tag" class="title">
     <span v-if="props.title1" class="title__word" data-reveal>{{ props.title1 }}</span>
     <br v-if="props.title2" />
     <span v-if="props.title2" class="title__word" data-reveal
       >{{ props.title2 }}<span class="title__caret"></span
     ></span>
-  </h1>
+  </component>
 </template>
 
 <style scoped>

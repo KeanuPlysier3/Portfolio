@@ -31,7 +31,7 @@ import Squigle from './Squigle.vue'
 
         <!-- BACK -->
         <div class="project-card__face project-card__face--back">
-          <h3 class="project-card__back-title">//{{ project.title }}</h3>
+          <p class="project-card__back-title" aria-hidden="true">//{{ project.title }}</p>
           <!-- TRUSTED STATIC HTML ONLY -->
           <p class="project-card__text" v-html="project.text"></p>
           <a class="project-card__link" :href="project.link" target="_blank" rel="noopener"
@@ -47,26 +47,50 @@ import Squigle from './Squigle.vue'
 <style scoped>
 /* LIST */
 .project-list {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 26.3125rem));
   justify-content: space-between;
-  gap: clamp(1.5rem, 6.28dvw, 6rem);
+  gap: clamp(1rem, 6.28dvw, 6rem);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* TWO COLUMNS ON TABLET */
+@media (width < 48rem) {
+  .project-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ONE COLUMN ON PHONE */
+@media (width < 32rem) {
+  .project-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* CARD */
 .project-card {
-  width: clamp(16rem, 27.84dvw, 26.3125rem);
+  position: relative;
+  min-width: 0;
+  width: 100%;
   perspective: 125rem;
   outline: none;
 }
 
 .project-card__inner {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  aspect-ratio: 421 / 600;
   transform-style: preserve-3d;
   transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* FLIPPING CARD ON TOP */
+.project-card:hover,
+.project-card:focus-within {
+  z-index: 1;
 }
 
 /* HOVER FLIP */
@@ -78,9 +102,9 @@ import Squigle from './Squigle.vue'
 /* STACKED FACES */
 .project-card__face {
   grid-area: 1 / 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  aspect-ratio: 421 / 600;
   border: var(--line-width) solid var(--color-ink);
   background: var(--color-paper);
   color: var(--color-ink);
@@ -92,6 +116,7 @@ import Squigle from './Squigle.vue'
   gap: 1.25rem;
   padding: 1.5rem 1.25rem;
   overflow: auto;
+  scrollbar-width: none;
   transform: rotateY(180deg);
 }
 
@@ -100,12 +125,16 @@ import Squigle from './Squigle.vue'
   position: relative;
   display: grid;
   place-items: center;
-  height: 75%;
+  flex-shrink: 0;
+  aspect-ratio: 421 / 450;
   border-bottom: var(--line-width) solid var(--color-ink);
   overflow: hidden;
 }
 
 .project-card__image {
+  position: absolute;
+  inset: 0;
+  margin: auto;
   max-width: 92.6%;
   max-height: 87.3%;
   object-fit: contain;
@@ -161,7 +190,7 @@ import Squigle from './Squigle.vue'
 
 .project-card__text {
   margin: 0;
-  font-size: 1rem;
+  font-size: clamp(0.8125rem, 1.05dvw, 1rem);
   font-weight: 300;
   line-height: normal;
   letter-spacing: 0.05em;
