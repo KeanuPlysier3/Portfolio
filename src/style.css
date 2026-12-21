@@ -14,6 +14,8 @@
   --color-rule: rgb(0 10 22 / 0.5);
   --color-grid: rgb(0 0 0 / 0.02);
   --line-width: 0.0625rem;
+  --section-padding: 15.3dvh 1.98dvw 8dvh;
+  --section-gap: clamp(3rem, 10.2dvh, 6.25rem);
   --grid-cell: var(--nav-cell);
   --nav-cell: clamp(6rem, 9.92dvw, 9.375rem);
 

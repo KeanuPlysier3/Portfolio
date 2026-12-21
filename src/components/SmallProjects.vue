@@ -14,8 +14,8 @@ import SmallProjectsList from './SmallProjectsList.vue'
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: clamp(3rem, 10.2dvh, 6.25rem);
-  padding: 15.3dvh 1.98dvw 8dvh;
+  gap: var(--section-gap);
+  padding: var(--section-padding);
 }
 
 /* OUTLINED LABEL */

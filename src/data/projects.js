@@ -22,7 +22,7 @@ export const PROJECT_LIST = [
     image: PLAN_A_IMAGE,
     tags: ['Node.js', 'Express', 'REST APIs'],
     text: 'Plan A is a web app made for the <span class="highlight">city of Antwerp</span>, running on a <span class="highlight">Node.js and Express</span> backend.<br><br>The front end talks to it through <span class="highlight">self built REST APIs</span>.<br><br>Every database query uses <span class="highlight">prepared statements</span>, so user input never ends up in the query itself and <span class="highlight">SQL injection</span> is ruled out.',
-    link: 'https://github.com/KeanuPlysier3/planA',
+    link: 'https://keanupl.be/planA',
   },
   {
     title: 'Heat Check',
@@ -30,7 +30,7 @@ export const PROJECT_LIST = [
     image: HEATCHECK_IMAGE,
     tags: ['Three.js', 'MoveNet', 'WebGPU'],
     text: 'A <span class="highlight">low-poly street basketball shootout</span> in the browser, built with three.js and its <span class="highlight">WebGPU renderer</span>.<br><br>You shoot with your <span class="highlight">own arms</span> in front of the webcam: <span class="highlight">MoveNet</span> reads your pose, you load the ball at your chest and release by pushing one arm up. <span class="highlight">Rapier physics</span> decides if it drops.<br><br>Three modes, a ball that <span class="highlight">catches fire</span> after 3 makes in a row, and an <span class="highlight">online top 10</span> per mode.',
-    link: 'https://github.com/KeanuPlysier3/heatCheck',
+    link: 'https://keanuplysier3.github.io/heatCheck/',
   },
 ]
 
@@ -112,7 +112,7 @@ function buildTeamText(team) {
       href +
       '" target="_blank" rel="noopener">' +
       member.name +
-      ' ↗</a>'
+      ' <svg width="0.8em" height="0.8em" viewBox="8 6 10 10" aria-hidden="true"><path fill="currentColor" d="M8.708 16L8 15.292L16.292 7H11V6h7v7h-1V7.708z"/></svg></a>'
     lines.push(name + ' — ' + member.role)
   }
   return lines.join('<br><br>')

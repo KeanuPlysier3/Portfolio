@@ -1,6 +1,7 @@
 <script setup>
 import { PROJECT_LIST } from '../data/projects.js'
 import Squigle from './Squigle.vue'
+import Arrow from './Arrow.vue'
 </script>
 
 <template>
@@ -36,8 +37,8 @@ import Squigle from './Squigle.vue'
           <p class="project-card__text" v-html="project.text"></p>
           <a class="project-card__link" :href="project.link" target="_blank" rel="noopener"
             ><span class="project-card__link-text">View project</span
-            ><span class="project-card__arrow" aria-hidden="true">↗</span></a
-          >
+            ><span class="project-card__arrow" aria-hidden="true"><Arrow /></span
+          ></a>
         </div>
       </div>
     </li>

@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { SKILL_LIST } from '../data/lists.js'
+import Arrow from './Arrow.vue'
 
 //GROUP: REFS
 const selected = ref(SKILL_LIST[Math.floor(SKILL_LIST.length / 2)]?.skills[0]?.title)
@@ -54,8 +55,8 @@ onMounted(centreActive)
             rel="noopener"
             :tabindex="skill.title === selected ? 0 : -1"
             ><span class="skill-toggler__link-text">View project</span
-            ><span class="skill-toggler__arrow" aria-hidden="true">↗</span></a
-          >
+            ><span class="skill-toggler__arrow" aria-hidden="true"><Arrow /></span
+          ></a>
         </div>
       </template>
     </div>

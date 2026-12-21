@@ -34,11 +34,10 @@ import Squigle from './Squigle.vue'
   z-index: -1;
 }
 
-/* BLACK LABEL TOP LEFT */
+/* OUTLINED LABEL TOP LEFT */
 .skills__label {
   padding: 0.625rem;
-  background: var(--color-ink);
-  color: var(--color-paper);
+  border: var(--line-width) solid var(--color-ink);
   font-size: 1.5rem;
   font-weight: 100;
   line-height: normal;

@@ -80,8 +80,8 @@ const SIDE_LINES = ['Mot', 'ion', 'gra', 'phic.']
 .motion-section {
   display: grid;
   grid-template-columns: 40% 60%;
-  row-gap: clamp(3rem, 10.2dvh, 6.25rem);
-  padding: 15.3dvh 1.98dvw 8dvh;
+  row-gap: var(--section-gap);
+  padding: var(--section-padding);
 }
 
 /* TITLE CARD */
