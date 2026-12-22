@@ -3,7 +3,7 @@ name: Deploy to GitHub Pages
 # Runs on every push to the main branch, and can also be started by hand from the Actions tab
 on:
   push:
-    branches: [master, main]
+    branches: [master]
   workflow_dispatch:
 
 permissions:
