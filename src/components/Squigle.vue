@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
-import p5 from 'p5'
+import { loadP5, watchSketch, unwatchSketch, expectSketch, sketchDrawn } from '../sketches.js'
 
 //GROUP: PROPS
 const props = defineProps({
@@ -34,6 +34,8 @@ const props = defineProps({
 
 //GROUP: GLOBALS
 let instance = null
+let hasDrawn = false
+let isGone = false
 
 //GROUP: REFS
 const container = ref(null)
@@ -129,6 +131,7 @@ function draw() {
     for (const pt of t) pullCorner(pt, mx, my)
     p.triangle(t[0][0], t[0][1], t[1][0], t[1][1], t[2][0], t[2][1])
   }
+  markDrawn()
 }
 
 // BINDS P5 HOOKS
@@ -140,13 +143,27 @@ function sketch(p) {
 }
 
 //GROUP: LIFECYCLE
+// MARKS FIRST FRAME
+function markDrawn() {
+  if (hasDrawn) return
+  hasDrawn = true
+  sketchDrawn()
+}
+
 // STARTS SKETCH
-function mountSketch() {
+async function mountSketch() {
+  expectSketch()
+  const p5 = await loadP5()
+  if (isGone) return markDrawn()
   new p5(sketch, container.value)
+  watchSketch(container.value, instance)
 }
 
 // STOPS SKETCH
 function unmountSketch() {
+  isGone = true
+  unwatchSketch(container.value)
+  markDrawn()
   instance?.remove()
   instance = null
 }

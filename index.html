@@ -63,26 +63,15 @@
         align-items: center;
         gap: 1.5rem;
       }
-      .loader__scribble {
+      .loader__squigle {
         width: clamp(8rem, 19.6dvw, 18.5rem);
-        height: auto;
-        animation: loader-spin 6s linear infinite;
+        aspect-ratio: 1;
       }
       .loader__text {
         margin: 0;
         font-size: clamp(1.25rem, 2.1dvw, 2rem);
         font-weight: 300;
         letter-spacing: 0.1em;
-      }
-      @keyframes loader-spin {
-        to {
-          rotate: 360deg;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .loader__scribble {
-          animation: none;
-        }
       }
     </style>
   </head>
@@ -104,23 +93,7 @@ let mut ß=Vec::&lt;Box&lt;dyn Fn(&amp;str)-&gt;Option&lt;u64&gt;&gt;&gt;::with_
 λx.λy.(x y) (λz.z) ;; ∀ε&gt;0 ∃δ&gt;0 ;; f∘g∘h(⊥) ;; ⟦e⟧ρ=⟦e'⟧ρ ;; Γ⊢M:τ→σ ;; ¬(P∧¬P)
 4f 6b 3a 20 7e 2f 2e 63 6f 6e 66 69 67 2f 7a 73 68 72 63 0a ff fe 00 00 de ad be ef ca fe ba be</pre>
       <div class="loader__center">
-        <svg
-          class="loader__scribble"
-          viewBox="-3 -3 100 100"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="0.9"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M91.2686 35.5363L63.0877 53.3659H10.3896L91.2686 35.5363Z" />
-          <path d="M92.2115 46.2428L28.8683 60.4794L3.72918 38.9588L92.2115 46.2428Z" />
-          <path d="M82.5496 77.6473L15.7339 26.4826L41.0775 32.7645L82.5496 77.6473Z" />
-          <path d="M53.218 78.155L50.6774 47.3611L63.6283 14.8428L53.218 78.155Z" />
-          <path d="M69.6727 75.8692L38.5344 37.5685L35.2502 0L69.6727 75.8692Z" />
-          <path d="M44.8511 78.6478L48.6006 31.475L71.252 38.4637L44.8511 78.6478Z" />
-          <path d="M48.6093 0.00637132L40.3363 57.9605L57.5563 80.6183L48.6093 0.00637132Z" />
-        </svg>
+        <div class="loader__squigle"></div>
         <p class="loader__text">LOADING...</p>
       </div>
     </div>

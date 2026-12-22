@@ -18,6 +18,8 @@ gsap.registerPlugin(ScrollTrigger)
 
 //GROUP: GLOBALS
 let context = null
+let resizeWatcher = null
+let refreshCall = null
 
 //GROUP: WATCHERS
 // LAYOUT SWAP BRINGS NEW ELEMENTS
@@ -35,18 +37,17 @@ function revealIntro(items) {
   })
 }
 
-// TIES REVEAL TO SCROLL
+// FADES IN ONCE ON ENTRY
 function revealOnScroll(item) {
   gsap.from(item, {
     autoAlpha: 0,
     y: '3rem',
-    ease: 'power1.out',
+    duration: 0.9,
+    ease: 'power2.out',
     scrollTrigger: {
       trigger: item,
-      start: 'top 95%',
-      end: 'top 40%',
-      // FOLLOWS SCROLL, SMOOTHED 1S
-      scrub: 1,
+      start: 'top 92%',
+      once: true,
     },
   })
 }
@@ -77,15 +78,31 @@ async function rebuildReveal() {
   ScrollTrigger.refresh()
 }
 
+//GROUP: REFRESH
+// REMEASURES TRIGGERS
+function refreshTriggers() {
+  ScrollTrigger.refresh()
+}
+
+// DEBOUNCES REFRESH
+function scheduleRefresh() {
+  refreshCall?.kill()
+  refreshCall = gsap.delayedCall(0.2, refreshTriggers)
+}
+
 //GROUP: LIFECYCLE
 // STARTS REVEAL
 function mountReveal() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   context = gsap.context(setupReveal)
+  resizeWatcher = new ResizeObserver(scheduleRefresh)
+  resizeWatcher.observe(document.body)
 }
 
 // STOPS REVEAL
 function unmountReveal() {
+  resizeWatcher?.disconnect()
+  refreshCall?.kill()
   context?.revert()
   context = null
 }

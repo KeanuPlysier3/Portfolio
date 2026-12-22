@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
-import p5 from 'p5'
+import { loadP5, watchSketch, unwatchSketch, expectSketch, sketchDrawn } from '../sketches.js'
 
 //GROUP: PROPS
 const props = defineProps({
@@ -34,6 +34,8 @@ const props = defineProps({
 // DRIFT SPEED
 const SPEED = 0.01
 let instance = null
+let hasDrawn = false
+let isGone = false
 let triangles = []
 let angles = []
 
@@ -134,6 +136,7 @@ function draw() {
     p.triangle(a[0], a[1], b[0], b[1], c[0], c[1])
     p.pop()
   }
+  markDrawn()
 }
 
 // BINDS P5 HOOKS
@@ -145,13 +148,27 @@ function sketch(p) {
 }
 
 //GROUP: LIFECYCLE
+// MARKS FIRST FRAME
+function markDrawn() {
+  if (hasDrawn) return
+  hasDrawn = true
+  sketchDrawn()
+}
+
 // STARTS SKETCH
-function mountSketch() {
+async function mountSketch() {
+  expectSketch()
+  const p5 = await loadP5()
+  if (isGone) return markDrawn()
   new p5(sketch, container.value)
+  watchSketch(container.value, instance)
 }
 
 // STOPS SKETCH
 function unmountSketch() {
+  isGone = true
+  unwatchSketch(container.value)
+  markDrawn()
   instance?.remove()
   instance = null
 }

@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { DESIGN_LIST } from '../data/projects.js'
 import SectionLabel from './SectionLabel.vue'
 import Squigle from './Squigle.vue'
@@ -18,6 +18,7 @@ let hasDragged = false
 const marker = ref(null)
 const cards = ref([])
 const activeIndex = ref(0)
+const listHeight = ref('')
 
 //GROUP: FUNCTIONS
 // FINDS CARD AT MARKER
@@ -47,6 +48,20 @@ function onWheel(event) {
   if (atStart || atEnd) return
   event.preventDefault()
   list.scrollLeft += delta
+}
+
+//GROUP: HEIGHT
+// RESERVES TALLEST CARD HEIGHT
+function reserveHeight() {
+  let tallest = 0
+  for (const card of cards.value) {
+    const details = card.querySelector('.design-card__details')
+    const clip = card.querySelector('.design-card__clip')
+    const expanded = card.offsetHeight - details.offsetHeight + clip.scrollHeight
+    tallest = Math.max(tallest, expanded)
+  }
+  const rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize)
+  listHeight.value = Math.ceil(tallest) / rootSize + 'rem'
 }
 
 //GROUP: DRAG
@@ -89,7 +104,21 @@ function onClickCapture(event) {
 }
 
 //GROUP: LIFECYCLE
-onMounted(updateActive)
+// STARTS MEASURING
+function startMeasuring() {
+  updateActive()
+  reserveHeight()
+  window.addEventListener('resize', reserveHeight)
+  document.fonts.ready.then(reserveHeight)
+}
+
+// STOPS MEASURING
+function stopMeasuring() {
+  window.removeEventListener('resize', reserveHeight)
+}
+
+onMounted(startMeasuring)
+onBeforeUnmount(stopMeasuring)
 </script>
 
 <template>
@@ -99,6 +128,7 @@ onMounted(updateActive)
       <div ref="marker" class="design__marker"></div>
       <ul
         class="design__list"
+        :style="{ minHeight: listHeight }"
         @scroll="updateActive"
         @wheel="onWheel"
         @pointerdown="onPointerDown"
@@ -319,7 +349,7 @@ onMounted(updateActive)
 @media (width < 48rem) {
   .design {
     --card-width: 80dvw;
-    --gutter: 1rem;
+    --gutter: calc((100dvw - var(--card-width)) / 2);
     gap: var(--phone-gap);
     padding: var(--phone-space) 0;
   }
@@ -328,17 +358,16 @@ onMounted(updateActive)
     padding-top: 0;
   }
 
-  /* NO MARKER ON PHONE */
+  /* HIDDEN BUT STILL MEASURED */
   .design__marker {
-    display: none;
+    visibility: hidden;
   }
 
   .design__list {
     gap: 1rem;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
-    scroll-padding-left: var(--gutter);
-    mask-image: linear-gradient(to right, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
   }
 
   .design__code {
@@ -347,7 +376,7 @@ onMounted(updateActive)
 
   .design-card {
     padding: 1rem;
-    scroll-snap-align: start;
+    scroll-snap-align: center;
   }
 
   .design-card__image {

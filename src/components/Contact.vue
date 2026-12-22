@@ -12,9 +12,9 @@ const YEAR = 2026
   <section id="contact" class="contact" aria-labelledby="contact-title">
     <EasedCluster
       :cluster-reach="isPhone ? 1.1 : 0.7"
-      :line-width="isPhone ? 0.05 : 0.5"
+      :line-width="isPhone ? 0.05 : 0.05"
       :origin-x="0.5"
-      :origin-y="isPhone ? 0.62 : 2.2"
+      :origin-y="isPhone ? 0.62 : 1"
     />
 
     <div class="contact__body">
