@@ -172,10 +172,11 @@ export const SKILL_LIST = [
 
 //GROUP: NAVIGATION
 export const NAV_LIST = [
-  { label: 'About me', href: '#about', active: true },
+  { label: 'About me', href: '#about' },
   { label: 'My work', href: '#projects' },
   { label: 'Contact', href: '#contact' },
-  { label: 'Terminal', href: import.meta.env.BASE_URL + 'terminal' },
+  // TERMINAL DISABLED FOR NOW
+  // { label: 'Terminal', href: import.meta.env.BASE_URL + 'terminal' },
 ]
 
 //GROUP: CONTACT

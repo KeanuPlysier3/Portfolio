@@ -2,15 +2,19 @@
 import Sun from './Sun.vue'
 import { toggleTheme } from '../theme.js'
 import { NAV_LIST } from '../data/lists.js'
+import { activeHref } from '../navState.js'
 </script>
 
 <template>
   <nav class="nav" aria-label="Main">
     <ul class="nav__list">
       <li v-for="link in NAV_LIST" :key="link.label" class="nav__item" data-reveal>
-        <a class="nav__link" :class="{ 'nav__link--active': link.active }" :href="link.href">{{
-          link.label
-        }}</a>
+        <a
+          class="nav__link"
+          :class="{ 'nav__link--active': link.href === activeHref }"
+          :href="link.href"
+          >{{ link.label }}</a
+        >
       </li>
       <li class="nav__item" data-reveal>
         <button

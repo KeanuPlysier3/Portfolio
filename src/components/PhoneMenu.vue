@@ -13,6 +13,7 @@ import {
 import Sun from './Sun.vue'
 import { toggleTheme } from '../theme.js'
 import { NAV_LIST, SOCIAL_LIST, EMAIL } from '../data/lists.js'
+import { activeHref } from '../navState.js'
 
 //GROUP: GLOBALS
 // SECTION TO SCROLL TO AFTER CLOSING
@@ -86,7 +87,7 @@ function scrollToTarget(event) {
             <li v-for="link in NAV_LIST" :key="link.label" class="phone-menu__item">
               <a
                 class="phone-menu__link"
-                :class="{ 'phone-menu__link--active': link.active }"
+                :class="{ 'phone-menu__link--active': link.href === activeHref }"
                 :href="link.href"
                 @click="goTo"
                 >{{ link.label }}</a

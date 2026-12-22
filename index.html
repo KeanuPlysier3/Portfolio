@@ -11,8 +11,119 @@
         localStorage.getItem('theme') ||
         (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
     </script>
+    <!-- LOADER STYLES, INLINE SO THEY PAINT FIRST -->
+    <style>
+      :root {
+        --loader-ink: #15171a;
+        --loader-paper: #f5f7fa;
+      }
+      :root[data-theme='dark'] {
+        --loader-ink: #eceef1;
+        --loader-paper: #15171a;
+      }
+      .is-loading {
+        overflow: hidden;
+      }
+      .loader {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background: var(--loader-paper);
+        color: var(--loader-ink);
+        font-family: 'Kumbh Sans Variable', system-ui, sans-serif;
+        transition:
+          opacity 0.6s ease,
+          visibility 0.6s;
+      }
+      .loader--done {
+        opacity: 0;
+        visibility: hidden;
+      }
+      .loader__code {
+        position: absolute;
+        inset: -0.75rem auto auto 0;
+        width: min(63%, 60rem);
+        margin: 0;
+        font: inherit;
+        font-size: clamp(0.875rem, 1.6dvw, 1.5rem);
+        font-weight: 100;
+        line-height: normal;
+        text-transform: uppercase;
+        white-space: pre-wrap;
+        word-break: break-all;
+        opacity: 0.08;
+      }
+      .loader__center {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+      }
+      .loader__scribble {
+        width: clamp(8rem, 19.6dvw, 18.5rem);
+        height: auto;
+        animation: loader-spin 6s linear infinite;
+      }
+      .loader__text {
+        margin: 0;
+        font-size: clamp(1.25rem, 2.1dvw, 2rem);
+        font-weight: 300;
+        letter-spacing: 0.1em;
+      }
+      @keyframes loader-spin {
+        to {
+          rotate: 360deg;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .loader__scribble {
+          animation: none;
+        }
+      }
+    </style>
   </head>
-  <body>
+  <body class="is-loading">
+    <!-- SHOWS UNTIL EVERYTHING HAS LOADED -->
+    <div class="loader" role="status" aria-live="polite">
+      <pre class="loader__code" aria-hidden="true">
+0x7f3a::{&amp;mut *ptr}=&gt;[[$__init]]; fn λ(x:&amp;[u8;0x40])-&gt;Result&lt;(),Err&gt;{if!x.is_empty()&amp;&amp;(x[0]^0xFF)!=0{return Ok(())}}
+#!/usr/bin/env node ;; const _$=require('./__core__')||{};let ψ=[...Array(0x1F)].map((_,i)=&gt;i&lt;&lt;2^0b1010);
+&lt;?php $ζ=@$_GET['q']??null; echo htmlspecialchars($ζ)?:'\0'; ?&gt; //TODO: fix ⟨⟩ overflow in {{%block%}}
+SELECT * FROM `tbl_∆` WHERE id IN (0x00,0x1A,0xFE) AND flag!=NULL;--DROP;/*;;*/
+void*(*fp)(int**,char*[])=&amp;__ctor_0; while(--n&gt;&gt;1){*p++=~*q--&amp;0x7F;} // segfault@0xDEADBEEF
+{"k$y":[null,true,0e-7,"\u00ff\u0000"],"__proto__":{"ø":-1}} =&gt; await Promise.all([[]].flat(Infinity));
+mov eax, [ebp+0x8] ; xor ecx,ecx ; jnz .L0x4F2 ; push 0xC0FFEE ; call _sub_401A3B ; ret 0x10
+[[ -z "$IFS" ]]&amp;&amp;export PATH=$PATH:~/.bin|grep -E '^[a-f0-9]{32}$'&gt;/dev/null 2&gt;&amp;1||exit $?
+class Ω&lt;T extends Λ&lt;?&gt;&gt; implements Σ{ private static final long serialVersionUID=0xA5A5_5A5AL; }
+let mut ß=Vec::&lt;Box&lt;dyn Fn(&amp;str)-&gt;Option&lt;u64&gt;&gt;&gt;::with_capacity(0o777);ß.retain(|f|f("")?.is_some());
+0b1101_0110 ^ 0o755 | 0xBADC0DE &amp; ~0 &gt;&gt; 3 &lt;&lt; 1 &gt;&gt;&gt; 0 ;; NaN !== NaN ;; typeof null === 'object'
+λx.λy.(x y) (λz.z) ;; ∀ε&gt;0 ∃δ&gt;0 ;; f∘g∘h(⊥) ;; ⟦e⟧ρ=⟦e'⟧ρ ;; Γ⊢M:τ→σ ;; ¬(P∧¬P)
+4f 6b 3a 20 7e 2f 2e 63 6f 6e 66 69 67 2f 7a 73 68 72 63 0a ff fe 00 00 de ad be ef ca fe ba be</pre>
+      <div class="loader__center">
+        <svg
+          class="loader__scribble"
+          viewBox="-3 -3 100 100"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="0.9"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M91.2686 35.5363L63.0877 53.3659H10.3896L91.2686 35.5363Z" />
+          <path d="M92.2115 46.2428L28.8683 60.4794L3.72918 38.9588L92.2115 46.2428Z" />
+          <path d="M82.5496 77.6473L15.7339 26.4826L41.0775 32.7645L82.5496 77.6473Z" />
+          <path d="M53.218 78.155L50.6774 47.3611L63.6283 14.8428L53.218 78.155Z" />
+          <path d="M69.6727 75.8692L38.5344 37.5685L35.2502 0L69.6727 75.8692Z" />
+          <path d="M44.8511 78.6478L48.6006 31.475L71.252 38.4637L44.8511 78.6478Z" />
+          <path d="M48.6093 0.00637132L40.3363 57.9605L57.5563 80.6183L48.6093 0.00637132Z" />
+        </svg>
+        <p class="loader__text">LOADING...</p>
+      </div>
+    </div>
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
   </body>
