@@ -1,4 +1,5 @@
 <script setup>
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import 'media-chrome'
 import MOTION_VIDEO from '../assets/videos/motionVideo.mp4'
 import { MOTION_OPTIONS } from '../data/projects.js'
@@ -8,6 +9,30 @@ import TextTabs from './TextTabs.vue'
 import { isPhone } from '../breakpoints.js'
 
 const SIDE_LINES = ['Mot', 'ion', 'gra', 'phic.']
+
+//GROUP: REFS
+const video = ref(null)
+
+//GROUP: PRELOAD
+// BUFFERS WHOLE VIDEO
+function preloadVideo() {
+  if (video.value) video.value.preload = 'auto'
+}
+
+//GROUP: LIFECYCLE
+// WAITS FOR PAGE LOAD
+function schedulePreload() {
+  if (document.readyState === 'complete') preloadVideo()
+  else window.addEventListener('load', preloadVideo, { once: true })
+}
+
+// DROPS PENDING LISTENER
+function cancelPreload() {
+  window.removeEventListener('load', preloadVideo)
+}
+
+onMounted(schedulePreload)
+onBeforeUnmount(cancelPreload)
 </script>
 
 <template>
@@ -29,6 +54,7 @@ const SIDE_LINES = ['Mot', 'ion', 'gra', 'phic.']
 
       <media-controller class="motion-section__player" autohide="2" novolumepref>
         <video
+          ref="video"
           slot="media"
           class="motion-section__video"
           :src="MOTION_VIDEO"

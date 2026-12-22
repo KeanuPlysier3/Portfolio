@@ -86,7 +86,7 @@ const TEAM = [
   {
     name: 'Kjell Elslander',
     role: 'Asset designer',
-    link: '',
+    link: 'https://www.elslanderkjell.com',
   },
   {
     name: 'Mar Dorta',
