@@ -1,6 +1,13 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
-import { loadP5, watchSketch, unwatchSketch, expectSketch, sketchDrawn } from '../sketches.js'
+import {
+  loadP5,
+  watchSketch,
+  unwatchSketch,
+  expectSketch,
+  sketchDrawn,
+  whenVisible,
+} from '../sketches.js'
 
 //GROUP: PROPS
 const props = defineProps({
@@ -30,12 +37,15 @@ const props = defineProps({
   originX: { type: Number, default: 0.5 },
   // ORIGIN Y FRACTION
   originY: { type: Number, default: 0.5 },
+  // WAITS UNTIL NEAR SCREEN
+  lazy: { type: Boolean, default: true },
 })
 
 //GROUP: GLOBALS
 let instance = null
 let hasDrawn = false
 let isGone = false
+let isCounted = false
 
 //GROUP: REFS
 const container = ref(null)
@@ -147,12 +157,17 @@ function sketch(p) {
 function markDrawn() {
   if (hasDrawn) return
   hasDrawn = true
-  sketchDrawn()
+  if (isCounted) sketchDrawn()
 }
 
 // STARTS SKETCH
 async function mountSketch() {
-  expectSketch()
+  if (props.lazy) await whenVisible(container.value)
+  else {
+    isCounted = true
+    expectSketch()
+  }
+  if (isGone) return
   const p5 = await loadP5()
   if (isGone) return markDrawn()
   new p5(sketch, container.value)

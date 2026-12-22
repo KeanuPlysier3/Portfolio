@@ -21,6 +21,7 @@ function mountLoaderSquigle() {
   loaderApp = createApp(Squigle, {
     clusterRange: 0.35,
     radius: 0,
+    lazy: false,
     lineWidth: 1,
     frameRate: reduced ? 1 : 10,
   })

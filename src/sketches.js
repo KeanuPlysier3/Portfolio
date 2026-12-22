@@ -4,10 +4,13 @@ let observer = null
 let pending = 0
 let resolveReady = null
 const sketches = new Map()
+const waiting = new Map()
+let seenObserver = null
 
 //GROUP: LOADING
-// TAKES DEFAULT EXPORT
+// TAKES P5, NO FRIENDLY ERRORS
 function takeDefault(module) {
+  module.default.disableFriendlyErrors = true
   return module.default
 }
 
@@ -37,9 +40,34 @@ export function watchSketch(element, p) {
 
 // STOPS WATCHING SKETCH
 export function unwatchSketch(element) {
+  seenObserver?.unobserve(element)
+  waiting.delete(element)
   if (!element) return
   observer?.unobserve(element)
   sketches.delete(element)
+}
+
+// RESOLVES WHEN SEEN
+function onFirstSeen(entries) {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue
+    seenObserver.unobserve(entry.target)
+    const resolve = waiting.get(entry.target)
+    waiting.delete(entry.target)
+    if (resolve) resolve()
+  }
+}
+
+// REGISTERS ELEMENT TO WAIT FOR
+function registerWait(element, resolve) {
+  waiting.set(element, resolve)
+  seenObserver.observe(element)
+}
+
+// WAITS UNTIL NEAR SCREEN
+export function whenVisible(element) {
+  if (!seenObserver) seenObserver = new IntersectionObserver(onFirstSeen, { rootMargin: '200px' })
+  return new Promise(registerWait.bind(null, element))
 }
 
 //GROUP: READINESS
