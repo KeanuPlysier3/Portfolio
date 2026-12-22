@@ -2,6 +2,7 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import 'media-chrome'
 import MOTION_VIDEO from '../assets/videos/motionVideo.mp4'
+import MOTION_POSTER from '../assets/videos/motionPoster.avif'
 import { MOTION_OPTIONS } from '../data/projects.js'
 import Squigle from './Squigle.vue'
 import TextToggler from './TextToggler.vue'
@@ -58,6 +59,7 @@ onBeforeUnmount(cancelPreload)
           slot="media"
           class="motion-section__video"
           :src="MOTION_VIDEO"
+          :poster="MOTION_POSTER"
           playsinline
           muted
           preload="metadata"
