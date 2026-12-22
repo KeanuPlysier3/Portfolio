@@ -9,7 +9,7 @@ const props = defineProps({
   // CORNER SPREAD PER WIDTH
   clusterReach: { type: Number, default: 0.8 },
   // FRAMES PER SECOND
-  frameRate: { type: Number, default: 60 },
+  frameRate: { type: Number, default: 30 },
   // MAX TURN PER FRAME
   turnSpeed: { type: Number, default: 0.005 },
   // TRIANGLE COUNT

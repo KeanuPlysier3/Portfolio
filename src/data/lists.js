@@ -15,6 +15,30 @@ export const OPTIONS_LIST = [
   },
 ]
 
+// PROJECT URLS USED IN SKILL TEXTS
+const HEAT_CHECK = 'https://keanuplysier3.github.io/heatCheck/'
+const PLATE_MATE = 'https://github.com/KeanuPlysier3/PlateMate'
+const MUNCHES = 'https://keanuplysier3.github.io/MunchesRatings/'
+const CC4 = 'https://github.com/KeanuPlysier3/CC4'
+const CC4_PART_2 = 'https://github.com/KeanuPlysier3/CC4-part2'
+const BOEKTOPIA = 'https://github.com/KeanuPlysier3/boekTopiaTeam16'
+const PLAN_A = 'https://keanupl.be/planA/'
+const PLAN_A_REPO = 'https://github.com/KeanuPlysier3/planA'
+const PP_BLOG = 'https://keanuplysier3.github.io/PPblog/'
+const BT_BLOG = 'https://keanuplysier3.github.io/BTblog/'
+const HEAD_2_HEAD = 'https://github.com/KeanuPlysier3/head2head'
+const OLD_PORTFOLIO = 'https://github.com/KeanuPlysier3/Portfolio/tree/old-portfolio-master'
+
+// INLINE PROJECT LINK
+function projectLink(href, label) {
+  return `<a class="text-link" href="${href}" target="_blank" rel="noopener">${label}</a>`
+}
+
+// HIGHLIGHTED WORDS
+function mark(text) {
+  return `<span class="highlight">${text}</span>`
+}
+
 //GROUP: SKILLS
 // SKILL GROUPS, EACH A LIST OF SKILLS WITH OPTIONAL PROJECT LINK
 export const SKILL_LIST = [
@@ -23,33 +47,33 @@ export const SKILL_LIST = [
     skills: [
       {
         title: 'JavaScript',
-        text: 'JavaScript is <span class="highlight">the language I use most</span>. Almost every project on my GitHub runs on it, from small Express servers to full three.js games.<br><br>In Heat Check I wrote the game loop, the physics hookup and the webcam controls in <span class="highlight">plain JavaScript</span>.<br><br>For newer projects like PlateMate and MunchesRatings I switch to <span class="highlight">TypeScript</span> for the extra safety.',
-        link: 'https://keanuplysier3.github.io/heatCheck/',
+        text: `JavaScript is ${mark('the language I use most')}. Almost every project on my GitHub runs on it, from small Express servers to full three.js games.<br><br>In ${projectLink(HEAT_CHECK, 'Heat Check')} I wrote the game loop, the physics hookup and the webcam controls in ${mark('plain JavaScript')}.<br><br>For newer projects like ${projectLink(PLATE_MATE, 'PlateMate')} and ${projectLink(MUNCHES, 'MunchesRatings')} I switch to ${mark('TypeScript')} for the extra safety.`,
+        link: HEAT_CHECK,
       },
       {
         title: 'Java',
-        text: 'Java is the language I studied for <span class="highlight">two full years</span> in Computer Science in secondary school.<br><br>It taught me all the basics: <span class="highlight">object-oriented programming</span>, variable types, loops and more.<br><br>That foundation made the switch to JavaScript at Devine a <span class="highlight">piece of cake</span>.',
+        text: `Java is the language I studied for ${mark('two full years')} of Computer Science in secondary school.<br><br>It taught me the basics: ${mark('object-oriented programming')}, variable types, loops and more.<br><br>That foundation made the switch to JavaScript at Devine ${mark('a piece of cake')}.`,
         link: '',
       },
       {
         title: 'PHP',
-        text: 'PHP was one of my first languages: I had <span class="highlight">two years of it in secondary school</span>, combined with SQL.<br><br>After that I spent another year working with it, this time with an ORM like <span class="highlight">Eloquent</span> instead of writing every query by hand.<br><br>More recently I used it for the <span class="highlight">online leaderboard</span> of Heat Check, where a PHP file checks each score and returns the top 10 as JSON.',
-        link: 'https://keanuplysier3.github.io/heatCheck/',
+        text: `PHP was one of my first languages: I had ${mark('two years of it in secondary school')}, combined with SQL.<br><br>After that I worked with it for another year, this time through an ORM like ${mark('Eloquent')} instead of writing every query by hand.<br><br>More recently I used it for the ${mark('online leaderboard')} of ${projectLink(HEAT_CHECK, 'Heat Check')}, where a PHP file checks each score and returns the top 10 as JSON.`,
+        link: HEAT_CHECK,
       },
       {
         title: 'C++ (Arduino)',
-        text: 'My introduction to programming came through <span class="highlight">Arduino projects</span>, where I learned the basics of C++. <br><br>I have multiple years of experience with this, and managed to use boards like esp32 and ardunino uno to make small projects like a reaction speed tester on the web with the <span class="highlight">Web Serial API</span>.<br><br>For CC4 part 2 I built a reaction speed tester with an <span class="highlight">ESP32</span>, connected to the browser through the Web Serial API.',
-        link: 'https://github.com/KeanuPlysier3/CC4-part2',
+        text: `My introduction to programming came through ${mark('Arduino projects')}, where I learned the basics of C++.<br><br>I have several years of experience with it, on boards like the ${mark('ESP32')} and the Arduino Uno.<br><br>For ${projectLink(CC4_PART_2, 'CC4 part 2')} I built a reaction speed tester with an ESP32, connected to the browser through the ${mark('Web Serial API')}.`,
+        link: CC4_PART_2,
       },
       {
         title: 'HTML & CSS',
-        text: 'Every web project starts here. I write <span class="highlight">semantic HTML and plain CSS</span>, without a CSS framework.<br><br>In my Astro blogs, PPblog and BTblog, all styling is plain CSS and works on phone and desktop.<br><br>This portfolio follows the same idea: <span class="highlight">BEM class names</span>, relative units and as much as possible in <span class="highlight">pure CSS</span>.',
-        link: 'https://keanuplysier3.github.io/PPblog/',
+        text: `Every web project starts here. I write ${mark('semantic HTML and plain CSS')}, without a CSS framework.<br><br>Everything I style works on ${mark('both phone and desktop')}, like my project blogs ${projectLink(PP_BLOG, 'PPblog')} and ${projectLink(BT_BLOG, 'BTblog')}.<br><br>This portfolio follows the same idea: ${mark('BEM class names')}, relative units and as much as possible in pure CSS.`,
+        link: PP_BLOG,
       },
       {
         title: 'SQL',
-        text: 'I learned SQL together with PHP in secondary school, two years of writing queries against my own databases.<br><br>In Plan A I protected every query against <span class="highlight">SQL injection</span> with <span class="highlight">prepared statements</span>, so user input is never pasted into the query itself.<br><br>More recently I wrote the SQL behind the Heat Check leaderboard: a MySQL table that stores every score and a query that returns the <span class="highlight">best 10 per mode</span>.',
-        link: 'https://keanuplysier3.github.io/heatCheck/',
+        text: `I learned SQL together with PHP in secondary school: ${mark('two years')} of writing queries against my own databases.<br><br>In ${projectLink(PLAN_A, 'Plan A')} I protected every query against ${mark('SQL injection')} with prepared statements, so user input never ends up inside the query itself.<br><br>More recently I wrote the SQL behind the ${projectLink(HEAT_CHECK, 'Heat Check')} leaderboard: a table that stores every score and a query that returns the ${mark('best 10 per mode')}.`,
+        link: HEAT_CHECK,
       },
     ],
   },
@@ -58,28 +82,28 @@ export const SKILL_LIST = [
     skills: [
       {
         title: 'Vue 3',
-        text: 'I learned <span class="highlight">Vue 3</span> for Boektopia, a game installation for a book fair.<br><br>I built the iPad app in the booths, which follows the game live over Socket.io and turns an <span class="highlight">arm wave into a spell</span>.<br><br>I also built the visitors’ website, with a <span class="highlight">digital queue</span> and the books they saved.',
-        link: 'https://github.com/KeanuPlysier3/boekTopiaTeam16',
+        text: `I learned ${mark('Vue 3')} for ${projectLink(BOEKTOPIA, 'Boektopia')}, a game installation for a book fair.<br><br>I built the iPad app in the booths, which follows the game live over Socket.io and turns an ${mark('arm wave into a spell')}.<br><br>I also built the visitors’ website, with a ${mark('digital queue')} and the books they saved.`,
+        link: BOEKTOPIA,
       },
       {
         title: 'React',
-        text: 'My previous portfolio is a one-page React site built with <span class="highlight">React Router</span>.<br><br>It uses GSAP through <span class="highlight">@gsap/react</span> for the intro animation and is deployed to <span class="highlight">GitHub Pages</span>. I obviously did not design myself, because the project was part of the Capita Selecta course. In that course, I had to study the react spectrum library, but I did implement the design in React and CSS.',
-        link: 'https://keanuplysier3.github.io/Portfolio/',
+        text: `My ${projectLink(OLD_PORTFOLIO, 'previous portfolio')} and ${projectLink(PLAN_A_REPO, 'Plan A')} were built with React. I chose it for its ${mark('state management')}, its component structure and features like hooks and clientLoaders.<br><br>This portfolio is built with Vue, because I prefer the ${mark('simplicity of Vue')} and its Composition API. It takes most of what React offers and makes it simpler.`,
+        link: OLD_PORTFOLIO,
       },
       {
         title: 'React Spectrum & React Aria',
-        text: "I used Adobe's <span class='highlight'>React Spectrum S2</span> and <span class='highlight'>React Aria Components</span> in my previous portfolio, after the Capita Selecta course.<br><br>React Aria gives the behaviour, keyboard navigation and ARIA roles without any styling, and I styled the components through their data attributes with my own tokens.",
-        link: 'https://keanuplysier3.github.io/Portfolio/',
+        text: `I used Adobe’s ${mark('React Spectrum S2')} and ${mark('React Aria Components')} in my ${projectLink(OLD_PORTFOLIO, 'previous portfolio')}, after the Capita Selecta course.<br><br>React Aria provides the behaviour, ${mark('keyboard navigation and ARIA roles')} without any styling, and I styled the components through their data attributes and CSS.`,
+        link: OLD_PORTFOLIO,
       },
       {
         title: 'React Native',
-        text: 'PlateMate is a <span class="highlight">React Native</span> app built with Expo, for planning meals against a personal weight goal.<br><br>It reads the calories you burn from <span class="highlight">Apple Health</span>, compares them with your planned meals on a calendar, and shows the last 7 days in a chart.<br><br>It uses expo-router for navigation and <span class="highlight">Zustand</span> for state.',
-        link: 'https://github.com/KeanuPlysier3/PlateMate',
+        text: `${projectLink(PLATE_MATE, 'PlateMate')} is a ${mark('React Native')} app built with Expo, for planning meals around a personal weight goal.<br><br>It reads the calories you burn from ${mark('Apple Health')}, compares them with your planned meals on a calendar, and shows the last 7 days in a chart.<br><br>It uses expo-router for navigation and ${mark('Zustand')} for state.`,
+        link: PLATE_MATE,
       },
       {
         title: 'Astro',
-        text: 'Astro is my <span class="highlight">go-to for content sites</span>. I built several with it, including my two project blogs, PPblog and BTblog.<br><br>Posts are Markdown files in a <span class="highlight">typed content collection</span>, and team members can <span class="highlight">publish straight from the browser</span>.<br><br>MunchesRatings, a player-rating site for my friends, is also an Astro site.',
-        link: 'https://keanuplysier3.github.io/MunchesRatings/',
+        text: `Astro is my ${mark('go-to for content sites')}. I built several with it, including my two project blogs, ${projectLink(PP_BLOG, 'PPblog')} and ${projectLink(BT_BLOG, 'BTblog')}.<br><br>Posts are Markdown files in a ${mark('typed content collection')}, and team members can ${mark('publish straight from the browser')}.<br><br>${projectLink(MUNCHES, 'MunchesRatings')}, a player-rating site for my friends, is also built with Astro. It was a small project where I directed AI on how to build the site.`,
+        link: MUNCHES,
       },
     ],
   },
@@ -88,28 +112,28 @@ export const SKILL_LIST = [
     skills: [
       {
         title: 'three.js (WebGPU)',
-        text: "Heat Check is a <span class='highlight'>low-poly street basketball shootout</span> built with three.js and its <span class='highlight'>WebGPURenderer</span>.<br><br>You shoot with your <span class='highlight'>own arms</span> in front of the webcam, and Rapier handles the ball physics.<br><br>For my Baldur's Gate-inspired 3D portfolio, The Camp, I generated all geometry and even the tavern music in the browser, with <span class='highlight'>no model files</span>.",
-        link: 'https://keanuplysier3.github.io/heatCheck/',
+        text: `${projectLink(HEAT_CHECK, 'Heat Check')} is a ${mark('low-poly street basketball shootout')} built with three.js and its ${mark('WebGPURenderer')}.<br><br>You shoot with your ${mark('own arms')} in front of the webcam, and Rapier handles the ball physics.<br><br>I also used three.js for the game environment in ${projectLink(BOEKTOPIA, 'Boektopia')}, where it shows the scene in ${mark('2D layers')}.`,
+        link: HEAT_CHECK,
       },
       {
         title: 'Babylon.js',
-        text: 'My next project is a babylon.js <span class="highlight">1v1 movement shooter</span> for my development course.',
+        text: `My next project is a Babylon.js ${mark('1v1 movement shooter')} for my development course.<br><br>Stay tuned.`,
         link: '',
       },
       {
         title: 'TensorFlow.js',
-        text: 'In Heat Check, TensorFlow.js runs the <span class="highlight">MoveNet pose model</span> on the WebGPU backend.<br><br>It tracks your shoulders, elbows and wrists, measures the elbow angles, and <span class="highlight">turns raising your arm into a shot</span>.',
-        link: 'https://keanuplysier3.github.io/heatCheck/',
+        text: `In ${projectLink(HEAT_CHECK, 'Heat Check')}, TensorFlow.js runs the ${mark('MoveNet pose model')} on the WebGPU backend.<br><br>It tracks your shoulders, elbows and wrists, measures the elbow angles, and ${mark('turns raising your arm into a shot')}.`,
+        link: HEAT_CHECK,
       },
       {
         title: 'Blender (learning)',
-        text: "I'm currently <span class='highlight'>learning Blender</span>, to make my own models for my 3D web projects.",
+        text: `I’m currently ${mark('learning Blender')}, so I can make my own models for my 3D web projects.`,
         link: '',
       },
       {
         title: 'GSAP',
-        text: 'I use GSAP for scroll and intro animations.<br><br>My previous React portfolio used it through @gsap/react, and in this portfolio it handles the <span class="highlight">scroll reveals</span> with ScrollTrigger and the custom cursor.',
-        link: 'https://keanuplysier3.github.io/Portfolio/',
+        text: `I use GSAP for ${mark('scroll and intro animations')}.<br><br>My ${projectLink(OLD_PORTFOLIO, 'previous portfolio')} used it through @gsap/react, and in this portfolio it handles the ${mark('scroll reveals')} with ScrollTrigger and the custom cursor.`,
+        link: OLD_PORTFOLIO,
       },
     ],
   },
@@ -118,28 +142,28 @@ export const SKILL_LIST = [
     skills: [
       {
         title: 'Node.js',
-        text: 'Most of my backends are <span class="highlight">small Node.js servers</span>.<br><br>In head2head and my CC4 projects, Node serves the static files and handles the <span class="highlight">real-time communication</span> between devices.',
-        link: 'https://github.com/KeanuPlysier3/head2head',
+        text: `Most of my backends are ${mark('small Node.js servers')}.<br><br>${projectLink(BOEKTOPIA, 'Boektopia')} and ${projectLink(PLAN_A_REPO, 'Plan A')} both run on Node.js with Express, which serves the static files and handles the ${mark('real-time communication')} between devices.`,
+        link: HEAD_2_HEAD,
       },
       {
         title: 'Express',
-        text: 'Express is the base of my Node servers. It serves the front-end files and sets up the <span class="highlight">HTTPS server</span> that Socket.io runs on.<br><br>I used it in the boektopia project, planA, CC4 part 2 and head2head.',
-        link: 'https://github.com/KeanuPlysier3/CC4',
+        text: `Express is the ${mark('base of my Node servers')}. It serves the front-end files and sets up the ${mark('HTTPS server')} that Socket.io runs on.<br><br>I used it in ${projectLink(BOEKTOPIA, 'Boektopia')} and ${projectLink(CC4_PART_2, 'CC4 part 2')}.`,
+        link: CC4,
       },
       {
         title: 'Socket.io',
-        text: 'For CC4 I built a basketball game you control remotely from your phone, with buttons or <span class="highlight">with your voice</span> like a real coach.<br><br>Socket.io keeps the phone and the game screen <span class="highlight">in sync</span>.<br><br>In head2head it <span class="highlight">relays the WebRTC signals</span> so two players can connect.',
-        link: 'https://github.com/KeanuPlysier3/CC4',
+        text: `For ${projectLink(CC4, 'CC4')} I built a basketball game you control remotely from your phone, with buttons or ${mark('with your voice')} like a real coach.<br><br>Socket.io keeps the phone and the game screen ${mark('in sync')}.<br><br>In ${projectLink(BOEKTOPIA, 'Boektopia')} it lets ${mark('every device')} in the installation communicate through the server.`,
+        link: CC4,
       },
       {
         title: 'Laravel (learning)',
-        text: 'I have worked with Eloquent, Laravel’s ORM, which lets me work with <span class="highlight">database rows as PHP objects</span>.<br><br>Now I am learning the rest of the framework: <span class="highlight">routing, controllers and Blade templates</span>.',
+        text: `I have worked with Eloquent, Laravel’s ORM, which lets me work with ${mark('database rows as PHP objects')}.<br><br>Now I am learning the rest of the framework: ${mark('routing, controllers and Blade templates')}.`,
         link: '',
       },
       {
         title: 'WebRTC',
-        text: 'I first used WebRTC in CC4, my phone-controlled basketball game.<br><br>The phone connects straight to the game screen with <span class="highlight">SimplePeer</span>: buttons travel over a data channel, and your voice is <span class="highlight">streamed live</span> so you can coach the game.<br><br>In head2head, my 1v1 browser shooter, two players connect the same way, and the server only exchanges the connection info.',
-        link: 'https://github.com/KeanuPlysier3/CC4',
+        text: `I first used WebRTC in ${projectLink(CC4, 'CC4')}, my phone-controlled basketball game.<br><br>The phone connects straight to the game screen with ${mark('SimplePeer')}: buttons travel over a data channel, and your voice is ${mark('streamed live')} so you can coach the game.<br><br>In ${projectLink(HEAD_2_HEAD, 'head2head')}, my 1v1 browser shooter, two players connect the same way, and the server only ${mark('exchanges the connection info')}.`,
+        link: CC4,
       },
     ],
   },
@@ -147,24 +171,24 @@ export const SKILL_LIST = [
     title: '//Data and hosting',
     skills: [
       {
-        title: 'Firebase / Firestore',
-        text: 'For Boektopia, our bachelor thesis project, I built the <span class="highlight">entire ticketing system</span> on Firebase and Firestore.<br><br>Firestore keeps the digital queue and the game state in sync live across every device in the installation.',
+        title: 'MySQL',
+        text: `I use MySQL databases to ${mark('store and manage data')} for my web applications, for example in ${projectLink(HEAT_CHECK, 'Heat Check')}, ${projectLink(PLAN_A, 'Plan A')} and many projects that are not on GitHub.<br><br>I have worked with it through ${mark('phpMyAdmin')} since secondary school, and I am comfortable writing queries and managing databases.`,
         link: '',
       },
       {
+        title: 'Firebase / Firestore',
+        text: `For ${projectLink(BOEKTOPIA, 'Boektopia')}, our bachelor thesis project, I built the ${mark('entire ticketing system')} on Firebase and Firestore.<br><br>Firestore keeps the digital queue and the game state ${mark('in sync live')} across every device in the installation.`,
+        link: BOEKTOPIA,
+      },
+      {
         title: 'GitHub Pages',
-        text: 'Almost all my sites are hosted on GitHub Pages: Heat Check, MunchesRatings, my blogs and my previous portfolio.<br><br>I set the base path so each site works under its own repository URL.',
-        link: 'https://keanuplysier3.github.io/MunchesRatings/',
+        text: `Almost all my sites are ${mark('hosted on GitHub Pages')}: ${projectLink(HEAT_CHECK, 'Heat Check')}, ${projectLink(MUNCHES, 'MunchesRatings')}, my blogs and this portfolio.<br><br>I deploy them with ${mark('GitHub Actions')} and set the base path, so each site works under its own repository URL.`,
+        link: MUNCHES,
       },
       {
-        title: 'GitHub Actions',
-        text: 'Every push to main on my Astro sites runs a <span class="highlight">GitHub Actions workflow</span> that builds the site and publishes it to GitHub Pages.<br><br>In my blogs the workflow also bakes a <span class="highlight">hashed team password</span> in at build time, so it never ends up in the repository.',
-        link: 'https://github.com/KeanuPlysier3/BTblog',
-      },
-      {
-        title: 'GitHub REST API',
-        text: 'My blogs publish posts straight from the browser: the editor builds the Markdown and commits it through the <span class="highlight">GitHub REST API</span>, which triggers a rebuild.<br><br>MunchesRatings even uses <span class="highlight">GitHub Issues as its database</span>, with every rating stored as an issue.',
-        link: 'https://github.com/KeanuPlysier3/BTblog',
+        title: 'Combel',
+        text: `I use Combel to ${mark('host my Node.js servers')}, such as ${projectLink(PLAN_A, 'Plan A')}.<br><br>I also host a few other websites there, thanks to a ${mark('free tier for Howest students')}.`,
+        link: PLAN_A,
       },
     ],
   },
