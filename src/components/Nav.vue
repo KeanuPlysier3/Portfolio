@@ -1,23 +1,29 @@
 <script setup>
 import Sun from './Sun.vue'
+import { toggleTheme } from '../theme.js'
+import { NAV_LIST } from '../data/lists.js'
 </script>
 
 <template>
   <nav class="nav" aria-label="Main">
     <ul class="nav__list">
-      <li class="nav__item" data-reveal>
-        <a class="nav__link nav__link--active" href="#about">About me</a>
+      <li v-for="link in NAV_LIST" :key="link.label" class="nav__item" data-reveal>
+        <a class="nav__link" :class="{ 'nav__link--active': link.active }" :href="link.href">{{
+          link.label
+        }}</a>
       </li>
-      <li class="nav__item" data-reveal><a class="nav__link" href="#projects">My work</a></li>
-      <li class="nav__item" data-reveal><a class="nav__link" href="#contact">Contact</a></li>
-      <li class="nav__item" data-reveal><a class="nav__link" href="/terminal">Terminal</a></li>
       <li class="nav__item" data-reveal>
-        <button class="nav__toggle" type="button" aria-label="Toggle dark mode"><Sun /></button>
+        <button
+          class="nav__toggle"
+          type="button"
+          aria-label="Toggle dark mode"
+          @click="toggleTheme"
+        >
+          <Sun class="nav__sun" />
+        </button>
       </li>
     </ul>
   </nav>
-
-  <p class="tagline" data-reveal>Developer with Design and UX experience.</p>
 </template>
 
 <style scoped>
@@ -43,13 +49,13 @@ import Sun from './Sun.vue'
   cursor: pointer;
   width: var(--nav-cell);
   font-size: 1.25rem;
-  font-weight: 200;
+  font-weight: calc(200 + var(--weight-shift));
   text-transform: uppercase;
   line-height: normal;
 }
 
 .nav__link--active {
-  font-weight: 400;
+  font-weight: calc(400 + var(--weight-shift));
 }
 
 .nav__link--active::before {
@@ -62,22 +68,24 @@ import Sun from './Sun.vue'
 .nav__toggle {
   border: 0;
   background: none;
+  color: inherit;
   cursor: pointer;
 }
 
-.tagline {
-  position: absolute;
-  top: 0;
-  right: 0;
-  display: flex;
-  align-items: center;
-  width: var(--nav-cell);
-  height: var(--nav-cell);
-  padding: 0.625rem 0.8125rem;
-  background: var(--color-ink);
-  color: var(--color-paper);
-  font-size: 1.25rem;
-  font-weight: 200;
-  line-height: normal;
+.nav__sun {
+  transition: rotate 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* SUN SPINS ON HOVER */
+.nav__toggle:hover .nav__sun,
+.nav__toggle:focus-visible .nav__sun {
+  rotate: 90deg;
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  .nav__sun {
+    transition: none;
+  }
 }
 </style>

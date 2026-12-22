@@ -21,7 +21,7 @@ const props = defineProps({
   // HEIGHT, NULL FILLS
   height: { type: Number, default: null },
   // STROKE COLOUR
-  color: { type: String, default: '#000000' },
+  color: { type: String, default: null },
   // STROKE WEIGHT
   lineWidth: { type: Number, default: 1 },
   // STROKE OPACITY
@@ -94,6 +94,12 @@ function updateFrameRate() {
   instance?.frameRate(props.frameRate)
 }
 
+//GROUP: COLOUR
+// PROP OR THEME INK
+function strokeColor() {
+  return props.color ?? getComputedStyle(container.value).color
+}
+
 //GROUP: SKETCH
 // SETS UP CANVAS
 function setup() {
@@ -104,7 +110,7 @@ function setup() {
 // DRAWS A FRAME
 function draw() {
   const p = instance
-  const stroke = p.color(props.color)
+  const stroke = p.color(strokeColor())
   stroke.setAlpha(props.opacity * 255)
   const ox = p.width * props.originX
   const oy = p.height * props.originY

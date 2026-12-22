@@ -1,8 +1,5 @@
 <script setup>
-const PHOTO_MODULES = import.meta.glob('../assets/photos/*.{jpg,jpeg,png,webp,avif}', {
-  eager: true,
-  import: 'default',
-})
+import { PHOTO_LIST } from '../data/photos.js'
 
 const props = defineProps({
   // NUMBER OF ROWS
@@ -15,8 +12,7 @@ const props = defineProps({
   speedMax: { type: Number, default: 6 },
 })
 
-//PLAIN OF PATHS
-const PHOTOS = Object.values(PHOTO_MODULES)
+const PHOTOS = PHOTO_LIST
 
 const GAP_MIN = 0.9375
 const GAP_MAX = 4

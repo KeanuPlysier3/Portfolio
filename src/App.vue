@@ -8,14 +8,20 @@ import Development from './components/Development.vue'
 import SmallProjects from './components/SmallProjects.vue'
 import Motion from './components/Motion.vue'
 import Design from './components/Design.vue'
-import { onMounted, onBeforeUnmount } from 'vue'
+import Contact from './components/Contact.vue'
+import { onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { isPhone } from './breakpoints.js'
 
 gsap.registerPlugin(ScrollTrigger)
 
 //GROUP: GLOBALS
 let context = null
+
+//GROUP: WATCHERS
+// LAYOUT SWAP BRINGS NEW ELEMENTS
+watch(isPhone, rebuildReveal)
 
 //GROUP: REVEAL
 // FADES HERO IN ON LOAD
@@ -55,6 +61,22 @@ function setupReveal() {
   revealIntro(intro)
 }
 
+// SCROLL REVEALS ONLY, NO INTRO REPLAY
+function setupScrollReveal() {
+  for (const item of document.querySelectorAll('[data-reveal]')) {
+    if (!item.closest('.hero')) revealOnScroll(item)
+  }
+}
+
+// WAITS FOR THE NEW LAYOUT, THEN RESTARTS
+async function rebuildReveal() {
+  if (!context) return
+  context.revert()
+  await nextTick()
+  context = gsap.context(setupScrollReveal)
+  ScrollTrigger.refresh()
+}
+
 //GROUP: LIFECYCLE
 // STARTS REVEAL
 function mountReveal() {
@@ -88,6 +110,10 @@ onBeforeUnmount(unmountReveal)
     <Motion />
     <Design />
   </main>
+
+  <footer>
+    <Contact />
+  </footer>
 </template>
 
 <style scoped></style>

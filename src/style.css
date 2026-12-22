@@ -7,20 +7,28 @@
 }
 
 :root {
-  --color-ink: #000000;
+  --color-ink: #121212;
   --color-paper: #f5f7fa;
   --color-accent: #a1ff00;
+  --color-on-accent: #121212;
+  --color-footer: #121212;
+  --color-on-footer: #f5f7fa;
   --color-code: rgb(0 0 0 / 0.1);
   --color-rule: rgb(0 10 22 / 0.5);
   --color-grid: rgb(0 0 0 / 0.02);
+  --color-divider: rgb(0 10 22 / 0.2);
   --line-width: 0.0625rem;
   --section-padding: 15.3dvh 1.98dvw 8dvh;
   --section-gap: clamp(3rem, 10.2dvh, 6.25rem);
   --grid-cell: var(--nav-cell);
   --nav-cell: clamp(6rem, 9.92dvw, 9.375rem);
+  --phone-bar-height: 3.5rem;
+  /* ADDED TO EVERY FONT WEIGHT */
+  --weight-shift: 0;
 
+  color-scheme: light;
   font-family: 'Kumbh Sans Variable', system-ui, sans-serif;
-  font-weight: 400;
+  font-weight: calc(400 + var(--weight-shift));
   font-variation-settings: 'YOPQ' 300;
   line-height: 1.5;
   color: var(--color-ink);
@@ -72,7 +80,7 @@ ul {
 
 /* HIGHLIGHTED TEXT */
 .highlight {
-  font-weight: 700;
+  font-weight: calc(700 + var(--weight-shift));
 }
 
 /* HIDDEN BUT READ BY SCREEN READERS */
@@ -88,10 +96,48 @@ ul {
   border: 0;
 }
 
+/* PHONE: BAR OFFSET, HEAVIER TYPE */
+@media (width < 48rem) {
+  :root {
+    --weight-shift: 100;
+    /* SAME RHYTHM FOR EVERY SECTION */
+    --phone-space: 2.5rem;
+    --phone-gap: 1.25rem;
+    --phone-leading: 1.6;
+    --phone-tracking: 0.03em;
+
+    line-height: var(--phone-leading);
+    letter-spacing: var(--phone-tracking);
+
+    scroll-padding-top: var(--phone-bar-height);
+  }
+}
+
+/* DARK THEME: INK AND PAPER FLIP */
+:root[data-theme='dark'] {
+  --color-ink: #eceef1;
+  --color-paper: #15171a;
+  --color-code: rgb(236 238 241 / 0.1);
+  --color-rule: rgb(236 238 241 / 0.4);
+  --color-grid: rgb(255 255 255 / 0.04);
+  --color-divider: rgb(236 238 241 / 0.2);
+  --color-footer: var(--color-paper);
+  --color-on-footer: var(--color-ink);
+
+  color-scheme: dark;
+}
+
+/* CIRCLE REVEAL, NO CROSSFADE */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 /* LINKS INSIDE V-HTML TEXT */
 .text-link {
   color: inherit;
-  font-weight: 700;
+  font-weight: calc(700 + var(--weight-shift));
   text-decoration: underline;
   text-decoration-thickness: var(--line-width);
   text-underline-offset: 0.25em;

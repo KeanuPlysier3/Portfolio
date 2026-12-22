@@ -128,14 +128,14 @@ onMounted(centreActive)
 
 .skill-toggler__title {
   font-size: 2.25rem;
-  font-weight: 100;
+  font-weight: calc(100 + var(--weight-shift));
   line-height: normal;
   text-transform: uppercase;
 }
 
 .skill-toggler__text {
   font-size: 1.25rem;
-  font-weight: 300;
+  font-weight: calc(300 + var(--weight-shift));
   line-height: normal;
   letter-spacing: 0.05em;
 }
@@ -154,7 +154,7 @@ onMounted(centreActive)
   gap: 0.375rem;
   align-self: flex-start;
   font-size: 1.25rem;
-  font-weight: 300;
+  font-weight: calc(300 + var(--weight-shift));
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -217,7 +217,7 @@ onMounted(centreActive)
 
 .skill-toggler__group-title {
   font-size: inherit;
-  font-weight: 400;
+  font-weight: calc(400 + var(--weight-shift));
   line-height: normal;
   text-transform: uppercase;
 }
@@ -228,7 +228,7 @@ onMounted(centreActive)
   background: none;
   color: inherit;
   font-size: inherit;
-  font-weight: 100;
+  font-weight: calc(100 + var(--weight-shift));
   line-height: 1.4;
   text-align: left;
   cursor: pointer;
@@ -236,12 +236,12 @@ onMounted(centreActive)
 }
 
 .skill-toggler__button:hover {
-  font-weight: 200;
+  font-weight: calc(200 + var(--weight-shift));
 }
 
 .skill-toggler__button--active,
 .skill-toggler__button--active:hover {
-  font-weight: 400;
+  font-weight: calc(400 + var(--weight-shift));
 }
 
 @media (prefers-reduced-motion: reduce) {

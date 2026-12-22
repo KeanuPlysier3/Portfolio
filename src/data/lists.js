@@ -169,3 +169,21 @@ export const SKILL_LIST = [
     ],
   },
 ]
+
+//GROUP: NAVIGATION
+export const NAV_LIST = [
+  { label: 'About me', href: '#about', active: true },
+  { label: 'My work', href: '#projects' },
+  { label: 'Contact', href: '#contact' },
+  { label: 'Terminal', href: import.meta.env.BASE_URL + 'terminal' },
+]
+
+//GROUP: CONTACT
+export const SOCIAL_LIST = [
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/keanu-plysier-298811441/' },
+  { label: 'Instagram', href: 'https://www.instagram.com/kpcodes/' },
+  { label: 'Behance', href: 'https://www.behance.net/keanuplysier' },
+  { label: 'GitHub', href: 'https://github.com/KeanuPlysier3' },
+]
+export const EMAIL = 'keanu.plysier@gmail.com'
+export const PHONE = '0493885622'

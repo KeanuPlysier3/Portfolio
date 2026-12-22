@@ -8,6 +8,8 @@ function isMediaElement(tag) {
 
 // https://vite.dev/config/
 export default defineConfig({
+  // SUBFOLDER ON GITHUB PAGES
+  base: process.env.BASE_PATH ?? '/',
   plugins: [
     vue({
       template: {

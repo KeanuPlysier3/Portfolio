@@ -43,8 +43,12 @@ function openCard(index) {
 <style scoped>
 /* ROW WITHOUT GAP */
 .small-list {
+  /* OPEN CARD NEVER TOO NARROW */
+  --open-width: min(100cqw, max(28.9cqw, 20rem));
+
+  container-type: inline-size;
   display: flex;
-  height: clamp(22rem, 50.9dvh, 31.25rem);
+  min-height: clamp(22rem, 50.9dvh, 31.25rem);
   margin: 0;
   padding: 0;
   border: var(--line-width) solid var(--color-ink);
@@ -53,7 +57,8 @@ function openCard(index) {
 
 /* EQUAL SLATS WHEN NONE OPEN */
 .small-card {
-  flex: 0 0 calc(100% / var(--count));
+  display: flex;
+  flex: 0 0 calc(100cqw / var(--count));
   min-width: 0;
   border-right: var(--line-width) solid var(--color-ink);
   overflow: hidden;
@@ -66,28 +71,28 @@ function openCard(index) {
 
 /* OTHERS SHARE THE REST */
 .small-list--open .small-card {
-  flex-basis: calc(71.1% / (var(--count) - 1));
+  flex-basis: calc((100cqw - var(--open-width)) / (var(--count) - 1));
 }
 
 /* OPEN CARD STAYS OPEN */
 .small-list--open .small-card--open {
-  flex-basis: 28.9%;
+  flex-basis: var(--open-width);
 }
 
 .small-card__link {
-  display: block;
-  height: 100%;
+  display: flex;
+  flex: 1;
   color: inherit;
   text-decoration: none;
   outline: none;
 }
 
-/* FILLS THE CARD */
+/* FIXED WIDTH, NO REFLOW WHILE SLIDING */
 .small-card__content {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  height: 100%;
+  flex-shrink: 0;
+  width: var(--open-width);
   opacity: 0;
   transition: opacity 0.3s ease;
 }
@@ -101,30 +106,31 @@ function openCard(index) {
 .small-card__cover {
   display: grid;
   place-items: center;
-  height: 77%;
+  flex: 1 0 auto;
+  padding: 1rem;
   border-bottom: var(--line-width) solid var(--color-ink);
   background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .small-card__cta {
   margin: 0;
   font-size: clamp(1.75rem, 2.65dvw, 2.5rem);
-  font-weight: 500;
+  font-weight: calc(500 + var(--weight-shift));
+  text-align: center;
   text-transform: uppercase;
-  white-space: nowrap;
   filter: blur(0.134rem);
 }
 
 /* INFO */
 .small-card__info {
   padding: 0.5rem;
-  white-space: nowrap;
 }
 
 .small-card__title {
   margin: 0;
   font-size: 1.25rem;
-  font-weight: 300;
+  font-weight: calc(300 + var(--weight-shift));
   line-height: normal;
   text-transform: uppercase;
 }
@@ -132,7 +138,7 @@ function openCard(index) {
 .small-card__subtitle {
   margin: 0;
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: calc(700 + var(--weight-shift));
   line-height: normal;
   text-transform: uppercase;
 }
@@ -140,7 +146,7 @@ function openCard(index) {
 .small-card__tags {
   margin: 0.5625rem 0 0;
   font-size: 0.9375rem;
-  font-weight: 100;
+  font-weight: calc(100 + var(--weight-shift));
   line-height: normal;
   text-transform: uppercase;
 }

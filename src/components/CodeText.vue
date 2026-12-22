@@ -43,7 +43,7 @@ const REPEATS = 2
   overflow: hidden;
   color: var(--color-code);
   font-size: 1.5rem;
-  font-weight: 100;
+  font-weight: calc(100 + var(--weight-shift));
   line-height: var(--line-height);
 
   white-space: pre;

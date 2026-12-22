@@ -63,7 +63,7 @@ const selected = ref(props.options[0]?.title)
   border: 0;
   background: none;
   color: inherit;
-  font-weight: 100;
+  font-weight: calc(100 + var(--weight-shift));
   letter-spacing: inherit;
   text-transform: uppercase;
   cursor: pointer;
@@ -83,13 +83,13 @@ const selected = ref(props.options[0]?.title)
 }
 
 .text-toggler__button:hover {
-  font-weight: 200;
+  font-weight: calc(200 + var(--weight-shift));
 }
 
 /* ACTIVE TAB WITH SQUARE */
 .text-toggler__button--active,
 .text-toggler__button--active:hover {
-  font-weight: 300;
+  font-weight: calc(300 + var(--weight-shift));
 }
 
 .text-toggler__button--active::before {
@@ -106,7 +106,7 @@ const selected = ref(props.options[0]?.title)
 /* FADES AND SLIDES OUT */
 .text-toggler__text {
   grid-area: 1 / 1;
-  font-weight: 300;
+  font-weight: calc(300 + var(--weight-shift));
   opacity: 0;
   translate: 0 0.5rem;
   visibility: hidden;

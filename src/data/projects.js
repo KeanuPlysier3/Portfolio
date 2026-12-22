@@ -51,13 +51,6 @@ export const MORE_CODE_LIST = [
     link: 'https://github.com/KeanuPlysier3/CC4',
   },
   {
-    title: 'Strapstro',
-    subtitle: 'Full-stack',
-    tags: ['Strapi CMS', 'Astro'],
-    year: 2025,
-    link: 'https://github.com/KeanuPlysier3/strapstro',
-  },
-  {
     title: 'Web assignment 1',
     subtitle: 'Static site',
     tags: ['Astro', 'Content collections'],
@@ -125,11 +118,11 @@ export const MOTION_OPTIONS = [
   },
   {
     title: 'Our result',
-    text: 'We looked at the city of Detroit, which is known for its <span class="highlight">car industry</span> and <span class="highlight">music</span>.<br><br>We made an animation that takes the audience through out the history of the two major industries, Each has music originating from that era accompanied with a car that represents the time period.<br><br>We designed all of our assets in figma design, this way we could see eachothers designs and make sure they fit together. We then animated them in After Effects and exported them as a video to be projected on the tower.',
+    text: 'We looked at the city of <span class="highlight">Detroit</span>, which is known for its <span class="highlight">car industry</span> and <span class="highlight">music</span>.<br><br>We made an animation that takes the audience through <span class="highlight">the history of both industries</span>. Each era has <span class="highlight">its own music</span>, paired with <span class="highlight">a car</span> that represents that time period.<br><br>We designed all of our assets in <span class="highlight">Figma</span>, so we could see each other&rsquo;s designs and make sure they fit together. We then animated them in <span class="highlight">After Effects</span> and exported them as <span class="highlight">a video projected on the tower</span>.',
   },
   {
     title: 'My role',
-    text: 'I helped came up with the idea of representing the two industries through music and cars, I was involved with the different transition/scene ideas, and I designed a large part of the assets in Figma.',
+    text: 'I helped come up with the idea of representing the two industries through <span class="highlight">music and cars</span>.<br><br>I was involved in the different <span class="highlight">transition and scene ideas</span>, and I designed <span class="highlight">a large part of the assets</span> in Figma.',
   },
   {
     title: 'Team',

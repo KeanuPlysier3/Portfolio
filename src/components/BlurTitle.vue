@@ -22,7 +22,7 @@ const props = defineProps({
 .title {
   display: inline-block;
   font-size: clamp(4rem, 16.2dvw, 15.33rem);
-  font-weight: 100;
+  font-weight: calc(100 + var(--weight-shift));
   line-height: 0.877;
   letter-spacing: 0.1em;
   text-transform: uppercase;

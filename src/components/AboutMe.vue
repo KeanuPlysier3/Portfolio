@@ -1,16 +1,27 @@
 <script setup>
 import TextToggler from './TextToggler.vue'
 import PhotoGrid from './PhotoGrid.vue'
+import TextTabs from './TextTabs.vue'
+import PhotoStrip from './PhotoStrip.vue'
 import { OPTIONS_LIST } from '../data/lists.js'
+import { isPhone } from '../breakpoints.js'
 </script>
 
 <template>
   <section id="about" class="about">
     <h2 class="about__label" data-reveal>//About me</h2>
 
-    <PhotoGrid class="about__photos" data-reveal />
+    <!-- PHONE: TABS ABOVE A SWIPE STRIP -->
+    <template v-if="isPhone">
+      <TextTabs class="about__toggler" data-reveal :options="OPTIONS_LIST" />
+      <PhotoStrip class="about__photos" data-reveal />
+    </template>
 
-    <TextToggler class="about__toggler" data-reveal :options="OPTIONS_LIST" />
+    <!-- DESKTOP: MARQUEE NEXT TO TOGGLER -->
+    <template v-else>
+      <PhotoGrid class="about__photos" data-reveal />
+      <TextToggler class="about__toggler" data-reveal :options="OPTIONS_LIST" />
+    </template>
   </section>
 </template>
 
@@ -35,7 +46,7 @@ import { OPTIONS_LIST } from '../data/lists.js'
   background: var(--color-ink);
   color: var(--color-paper);
   font-size: 1.5rem;
-  font-weight: 100;
+  font-weight: calc(100 + var(--weight-shift));
   line-height: normal;
   text-transform: uppercase;
 }
@@ -57,6 +68,25 @@ import { OPTIONS_LIST } from '../data/lists.js'
 
   .about__toggler {
     width: 100%;
+  }
+}
+
+/* PHONE LAYOUT */
+@media (width < 48rem) {
+  .about {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--phone-gap);
+    min-height: 0;
+    padding: var(--phone-space) 1rem;
+  }
+
+  .about__label {
+    position: static;
+    align-self: flex-start;
+    padding: 0.375rem 0.5rem;
+    font-size: 1.125rem;
   }
 }
 </style>

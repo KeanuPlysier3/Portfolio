@@ -20,7 +20,7 @@ const props = defineProps({
   padding: 0.625rem;
   border: var(--line-width) solid var(--color-ink);
   font-size: 1.5rem;
-  font-weight: 100;
+  font-weight: calc(100 + var(--weight-shift));
   line-height: normal;
   text-transform: uppercase;
 }

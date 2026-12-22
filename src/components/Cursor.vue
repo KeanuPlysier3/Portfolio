@@ -89,7 +89,8 @@ onBeforeUnmount(unmountCursor)
   width: 0.625rem;
   height: 0.625rem;
   translate: -50% -50%;
-  background: var(--color-paper);
+  /* FIXED LIGHT, DIFFERENCE INVERTS IT */
+  background: var(--color-on-footer);
   transition: scale 0.3s ease;
 }
 

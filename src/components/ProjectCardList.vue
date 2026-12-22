@@ -2,11 +2,31 @@
 import { PROJECT_LIST } from '../data/projects.js'
 import Squigle from './Squigle.vue'
 import Arrow from './Arrow.vue'
+import { ref } from 'vue'
+import { isTouch } from '../breakpoints.js'
+
+//GROUP: REFS
+// CARD FLIPPED BY TAP
+const flipped = ref(null)
+
+//GROUP: FLIP
+// TAP FLIPS, TAP AGAIN FLIPS BACK
+function toggleCard(title, event) {
+  if (!isTouch.value || event.target.closest('a')) return
+  flipped.value = flipped.value === title ? null : title
+}
 </script>
 
 <template>
   <ul class="project-list">
-    <li v-for="project in PROJECT_LIST" :key="project.title" class="project-card" tabindex="0">
+    <li
+      v-for="project in PROJECT_LIST"
+      :key="project.title"
+      class="project-card"
+      :class="{ 'project-card--flipped': flipped === project.title }"
+      tabindex="0"
+      @click="toggleCard(project.title, $event)"
+    >
       <div class="project-card__inner">
         <!-- FRONT -->
         <div class="project-card__face project-card__face--front">
@@ -49,31 +69,61 @@ import Arrow from './Arrow.vue'
 /* LIST */
 .project-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 26.3125rem));
-  justify-content: space-between;
-  gap: clamp(1rem, 6.28dvw, 6rem);
+  grid-template-columns: repeat(3, minmax(0, 34rem));
+  justify-content: center;
+  grid-auto-rows: 1fr;
+  gap: max(1rem, 6.28dvw);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* TWO COLUMNS ON TABLET */
+/* PHONE: CENTRED CARD, NEIGHBOURS FADE AT THE EDGES */
 @media (width < 48rem) {
   .project-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
+    --card-width: 80dvw;
+    --side: calc((100dvw - var(--card-width)) / 2);
 
-/* ONE COLUMN ON PHONE */
-@media (width < 32rem) {
-  .project-list {
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    /* CENTRED ROW WOULD HIDE THE LEFT OVERFLOW */
+    justify-content: flex-start;
+    align-items: stretch;
+    /* SAME AS THE SIDE MARGIN */
+    gap: 1rem;
+    padding: 0 0 0.125rem var(--side);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    /* SAME EDGE FADE AS THE DESKTOP SCROLL ROWS */
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  .project-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* END SPACER SO THE LAST CARD CAN CENTRE */
+  .project-list::after {
+    content: '';
+    flex: 0 0 calc(var(--side) - 1rem);
+  }
+
+  .project-list .project-card {
+    flex: 0 0 var(--card-width);
+    scroll-snap-align: center;
+  }
+
+  /* HEIGHT FROM CONTENT, NOT A FIXED SHAPE */
+  .project-list .project-card__inner {
+    aspect-ratio: auto;
   }
 }
 
 /* CARD */
 .project-card {
   position: relative;
+  display: grid;
   min-width: 0;
   width: 100%;
   perspective: 125rem;
@@ -83,21 +133,35 @@ import Arrow from './Arrow.vue'
 .project-card__inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  /* MINIMUM SHAPE, GROWS WITH TEXT */
   aspect-ratio: 421 / 600;
   transform-style: preserve-3d;
   transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 /* FLIPPING CARD ON TOP */
-.project-card:hover,
-.project-card:focus-within {
+.project-card--flipped,
+.project-card:focus-visible,
+.project-card:has(:focus-visible) {
   z-index: 1;
 }
 
-/* HOVER FLIP */
-.project-card:hover .project-card__inner,
-.project-card:focus-within .project-card__inner {
+/* TAP OR KEYBOARD FLIP */
+.project-card--flipped .project-card__inner,
+.project-card:focus-visible .project-card__inner,
+.project-card:has(:focus-visible) .project-card__inner {
   transform: rotateY(180deg);
+}
+
+/* HOVER FLIP, MOUSE ONLY */
+@media (hover: hover) {
+  .project-card:hover {
+    z-index: 1;
+  }
+
+  .project-card:hover .project-card__inner {
+    transform: rotateY(180deg);
+  }
 }
 
 /* STACKED FACES */
@@ -116,8 +180,6 @@ import Arrow from './Arrow.vue'
   justify-content: safe center;
   gap: 1.25rem;
   padding: 1.5rem 1.25rem;
-  overflow: auto;
-  scrollbar-width: none;
   transform: rotateY(180deg);
 }
 
@@ -152,6 +214,7 @@ import Arrow from './Arrow.vue'
 }
 
 .project-card__info {
+  flex-grow: 1;
   padding: 0.625rem;
 }
 
@@ -159,7 +222,7 @@ import Arrow from './Arrow.vue'
 .project-card__title {
   margin: 0;
   font-size: 1.25rem;
-  font-weight: 300;
+  font-weight: calc(300 + var(--weight-shift));
   line-height: normal;
   text-transform: uppercase;
 }
@@ -167,7 +230,7 @@ import Arrow from './Arrow.vue'
 .project-card__subtitle {
   margin: 0;
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: calc(700 + var(--weight-shift));
   line-height: normal;
   text-transform: uppercase;
 }
@@ -175,7 +238,7 @@ import Arrow from './Arrow.vue'
 .project-card__tags {
   margin: 0.5625rem 0 0;
   font-size: 0.9375rem;
-  font-weight: 100;
+  font-weight: calc(100 + var(--weight-shift));
   line-height: normal;
   text-transform: uppercase;
 }
@@ -184,7 +247,7 @@ import Arrow from './Arrow.vue'
 .project-card__back-title {
   margin: 0;
   font-size: clamp(1.5rem, 2.2dvw, 2.25rem);
-  font-weight: 100;
+  font-weight: calc(100 + var(--weight-shift));
   line-height: normal;
   text-transform: uppercase;
 }
@@ -192,7 +255,7 @@ import Arrow from './Arrow.vue'
 .project-card__text {
   margin: 0;
   font-size: clamp(0.8125rem, 1.05dvw, 1rem);
-  font-weight: 300;
+  font-weight: calc(300 + var(--weight-shift));
   line-height: normal;
   letter-spacing: 0.05em;
 }
@@ -212,7 +275,7 @@ import Arrow from './Arrow.vue'
   align-self: flex-start;
   color: inherit;
   font-size: 1.25rem;
-  font-weight: 300;
+  font-weight: calc(300 + var(--weight-shift));
   letter-spacing: 0.05em;
   text-decoration: none;
   text-transform: uppercase;

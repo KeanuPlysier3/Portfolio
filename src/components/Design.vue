@@ -5,6 +5,14 @@ import SectionLabel from './SectionLabel.vue'
 import Squigle from './Squigle.vue'
 import CodeText from './CodeText.vue'
 import Arrow from './Arrow.vue'
+import { isPhone } from '../breakpoints.js'
+
+//GROUP: DRAG STATE
+const DRAG_THRESHOLD = 5
+let pointerId = null
+let startX = 0
+let startScroll = 0
+let hasDragged = false
 
 //GROUP: REFS
 const marker = ref(null)
@@ -41,6 +49,45 @@ function onWheel(event) {
   list.scrollLeft += delta
 }
 
+//GROUP: DRAG
+// STARTS MOUSE DRAG
+function onPointerDown(event) {
+  if (event.pointerType !== 'mouse' || event.button !== 0) return
+  pointerId = event.pointerId
+  startX = event.clientX
+  startScroll = event.currentTarget.scrollLeft
+  hasDragged = false
+}
+
+// MOVES LIST WITH MOUSE
+function onPointerMove(event) {
+  if (event.pointerId !== pointerId) return
+  const list = event.currentTarget
+  const distance = event.clientX - startX
+  if (!hasDragged && Math.abs(distance) < DRAG_THRESHOLD) return
+  if (!hasDragged) {
+    hasDragged = true
+    list.setPointerCapture(pointerId)
+    list.classList.add('design__list--dragging')
+  }
+  list.scrollLeft = startScroll - distance
+}
+
+// ENDS MOUSE DRAG
+function onPointerUp(event) {
+  if (event.pointerId !== pointerId) return
+  pointerId = null
+  event.currentTarget.classList.remove('design__list--dragging')
+}
+
+// BLOCKS CLICK AFTER DRAG
+function onClickCapture(event) {
+  if (!hasDragged) return
+  event.preventDefault()
+  event.stopPropagation()
+  hasDragged = false
+}
+
 //GROUP: LIFECYCLE
 onMounted(updateActive)
 </script>
@@ -48,9 +95,19 @@ onMounted(updateActive)
 <template>
   <section id="design" class="design">
     <SectionLabel left>//Design &amp; UX</SectionLabel>
-    <div class="design__stage">
+    <div class="design__stage" data-reveal>
       <div ref="marker" class="design__marker"></div>
-      <ul class="design__list" @scroll="updateActive" @wheel="onWheel">
+      <ul
+        class="design__list"
+        @scroll="updateActive"
+        @wheel="onWheel"
+        @pointerdown="onPointerDown"
+        @pointermove="onPointerMove"
+        @pointerup="onPointerUp"
+        @pointercancel="onPointerUp"
+        @click.capture="onClickCapture"
+        @dragstart.prevent
+      >
         <li
           v-for="(design, index) in DESIGN_LIST"
           :key="design.title"
@@ -58,7 +115,7 @@ onMounted(updateActive)
           class="design-card"
           :class="{ 'design-card--active': index === activeIndex }"
         >
-          <img class="design-card__image" :src="design.image" :alt="design.alt" />
+          <img class="design-card__image" draggable="false" :src="design.image" :alt="design.alt" />
           <h3 class="design-card__title">
             <a class="design-card__link" :href="design.link" target="_blank" rel="noopener"
               >//{{ design.title }}</a
@@ -74,12 +131,12 @@ onMounted(updateActive)
               ></span>
             </div>
           </div>
-          <div class="design-card__squigle-box">
+          <div v-if="!isPhone" class="design-card__squigle-box">
             <Squigle :cluster-range="0.35" :radius="3" :max-pull="0.9" :gap="2" :line-width="0.5" />
           </div>
         </li>
         <li class="design__code" aria-hidden="true">
-          <CodeText />
+          <CodeText v-if="!isPhone" />
         </li>
       </ul>
     </div>
@@ -112,7 +169,7 @@ onMounted(updateActive)
   height: 0;
   border-left: 1.25rem solid transparent;
   border-right: 1.25rem solid transparent;
-  border-top: 2.25rem solid black;
+  border-top: 2.25rem solid var(--color-ink);
 }
 
 .design__list {
@@ -125,6 +182,17 @@ onMounted(updateActive)
   scrollbar-width: none;
   list-style: none;
   mask-image: linear-gradient(to right, transparent, black var(--gutter), black 88%, transparent);
+}
+
+/* GRAB CURSOR */
+.design__list {
+  cursor: grab;
+}
+
+/* WHILE DRAGGING */
+.design__list--dragging {
+  cursor: grabbing;
+  user-select: none;
 }
 
 .design__list::-webkit-scrollbar {
@@ -141,7 +209,7 @@ onMounted(updateActive)
   position: relative;
   flex: 0 0 var(--card-width);
   padding: 2.25rem;
-  border: 0.0625rem solid black;
+  border: var(--line-width) solid var(--color-ink);
 }
 
 .design-card__image {
@@ -162,11 +230,11 @@ onMounted(updateActive)
 }
 
 .design-card__title {
-  font-weight: 500;
+  font-weight: calc(500 + var(--weight-shift));
 }
 
 .design-card__subtitle {
-  font-weight: 300;
+  font-weight: calc(300 + var(--weight-shift));
 }
 
 .design-card__link {
@@ -207,7 +275,7 @@ onMounted(updateActive)
   margin: 0;
   padding-top: 1.75rem;
   font-size: 0.875rem;
-  font-weight: 400;
+  font-weight: calc(400 + var(--weight-shift));
   line-height: 1.2;
   letter-spacing: 0.12em;
 }
@@ -218,7 +286,7 @@ onMounted(updateActive)
   gap: 0.375rem;
   padding-top: 1rem;
   font-size: 0.875rem;
-  font-weight: 400;
+  font-weight: calc(400 + var(--weight-shift));
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -245,5 +313,59 @@ onMounted(updateActive)
   bottom: 0.5rem;
   width: clamp(3rem, 4.35dvw, 4.125rem);
   aspect-ratio: 1;
+}
+
+/* PHONE SNAP CAROUSEL */
+@media (width < 48rem) {
+  .design {
+    --card-width: 80dvw;
+    --gutter: 1rem;
+    gap: var(--phone-gap);
+    padding: var(--phone-space) 0;
+  }
+
+  .design__stage {
+    padding-top: 0;
+  }
+
+  /* NO MARKER ON PHONE */
+  .design__marker {
+    display: none;
+  }
+
+  .design__list {
+    gap: 1rem;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: var(--gutter);
+    mask-image: linear-gradient(to right, #000 92%, transparent);
+  }
+
+  .design__code {
+    flex: 0 0 calc(100dvw - var(--gutter) - var(--card-width) - 1rem);
+  }
+
+  .design-card {
+    padding: 1rem;
+    scroll-snap-align: start;
+  }
+
+  .design-card__image {
+    margin-bottom: 0.75rem;
+    aspect-ratio: 266 / 177;
+  }
+
+  .design-card__text {
+    max-width: none;
+    padding-top: 0.75rem;
+    line-height: var(--phone-leading);
+    letter-spacing: 0.1em;
+  }
+
+  .design-card__cta {
+    padding-top: 0.625rem;
+    font-weight: calc(300 + var(--weight-shift));
+    letter-spacing: 0.05em;
+  }
 }
 </style>
