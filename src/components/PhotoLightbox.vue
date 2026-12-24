@@ -43,7 +43,11 @@ function setOpen(open) {
           <DialogTitle>Photo</DialogTitle>
         </VisuallyHidden>
         <img class="lightbox__image" :src="shownSrc" alt="" />
-        <DialogClose class="lightbox__close">Close</DialogClose>
+        <DialogClose class="lightbox__close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="1.5" fill="none" />
+          </svg>
+        </DialogClose>
       </DialogContent>
     </DialogPortal>
   </DialogRoot>
@@ -78,7 +82,11 @@ function setOpen(open) {
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
-  padding: 0.5rem 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
   border: var(--line-width) solid var(--color-ink);
   background: var(--color-paper);
   color: var(--color-ink);
