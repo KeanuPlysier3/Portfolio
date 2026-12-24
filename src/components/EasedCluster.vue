@@ -36,6 +36,7 @@ const SPEED = 0.01
 let instance = null
 let hasDrawn = false
 let isGone = false
+let resizeWatcher = null
 let triangles = []
 let angles = []
 
@@ -86,11 +87,14 @@ function canvasSize() {
   return [props.width ?? container.value.clientWidth, props.height ?? container.value.clientHeight]
 }
 
-// RESIZES CANVAS
+// RESIZES, KEEPS SHAPES
 function resize() {
   if (!instance) return
-  instance.resizeCanvas(...canvasSize())
-  buildTriangles()
+  const [width, height] = canvasSize()
+  if (width === instance.width && height === instance.height) return
+  const widthChanged = width !== instance.width
+  instance.resizeCanvas(width, height)
+  if (widthChanged) buildTriangles()
 }
 
 // UPDATES FRAME RATE
@@ -144,7 +148,6 @@ function sketch(p) {
   instance = p
   p.setup = setup
   p.draw = draw
-  p.windowResized = resize
 }
 
 //GROUP: LIFECYCLE
@@ -162,12 +165,15 @@ async function mountSketch() {
   if (isGone) return markDrawn()
   new p5(sketch, container.value)
   watchSketch(container.value, instance)
+  resizeWatcher = new ResizeObserver(resize)
+  resizeWatcher.observe(container.value)
 }
 
 // STOPS SKETCH
 function unmountSketch() {
   isGone = true
   unwatchSketch(container.value)
+  resizeWatcher?.disconnect()
   markDrawn()
   instance?.remove()
   instance = null
