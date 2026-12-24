@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { PHOTO_LIST } from '../data/photos.js'
+import PhotoLightbox from './PhotoLightbox.vue'
 
 //GROUP: PROPS
 const props = defineProps({
@@ -22,6 +23,7 @@ let pxPerMs = 0
 
 //GROUP: REFS
 const strip = ref(null)
+const activeSrc = ref(null)
 
 //GROUP: PHOTOS
 // PICKS DISTINCT RANDOM PHOTOS
@@ -69,6 +71,12 @@ function onScroll() {
   if (pausedUntil !== Infinity) releaseDrift()
 }
 
+//GROUP: LIGHTBOX
+// OPENS TAPPED PHOTO
+function openPhoto(event) {
+  if (event.target.tagName === 'IMG') activeSrc.value = event.target.src
+}
+
 //GROUP: LIFECYCLE
 // STARTS DRIFTING
 function startDrift() {
@@ -98,7 +106,9 @@ onBeforeUnmount(stopDrift)
     @touchcancel.passive="releaseDrift"
     @mousedown="holdDrift"
     @mouseup="releaseDrift"
+    @click="openPhoto"
   >
+    <PhotoLightbox v-model="activeSrc" />
     <template v-for="copy in 2" :key="copy">
       <li v-for="src in PHOTOS" :key="copy + src" class="photo-strip__item">
         <img class="photo-strip__photo" :src="src" alt="" loading="lazy" draggable="false" />
@@ -136,5 +146,6 @@ onBeforeUnmount(stopDrift)
   aspect-ratio: 4 / 3;
   object-fit: cover;
   filter: saturate(0);
+  cursor: zoom-in;
 }
 </style>

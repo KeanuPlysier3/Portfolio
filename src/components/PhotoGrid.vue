@@ -1,5 +1,7 @@
 <script setup>
+import { ref } from 'vue'
 import { PHOTO_LIST } from '../data/photos.js'
+import PhotoLightbox from './PhotoLightbox.vue'
 
 const props = defineProps({
   // NUMBER OF ROWS
@@ -20,6 +22,15 @@ const OFFSET_MAX = 0
 // PHOTO WIDTH IN REM, 4:3 OF MAX HEIGHT
 const PHOTO_WIDTH = 15.75
 const ROWS = buildRows()
+
+//GROUP: REFS
+const activeSrc = ref(null)
+
+//GROUP: LIGHTBOX
+// OPENS CLICKED PHOTO
+function openPhoto(event) {
+  if (event.target.tagName === 'IMG') activeSrc.value = event.target.src
+}
 
 // RANDOM NUMBER IN RANGE
 function randomBetween(min, max) {
@@ -80,7 +91,8 @@ function buildRows() {
 </script>
 
 <template>
-  <div class="photo-grid" aria-hidden="true">
+  <div class="photo-grid" aria-hidden="true" @click="openPhoto">
+    <PhotoLightbox v-model="activeSrc" />
     <div
       v-for="(row, r) in ROWS"
       :key="r"
@@ -135,6 +147,7 @@ function buildRows() {
   object-fit: cover;
   filter: saturate(0);
   transition: filter 0.4s ease;
+  cursor: zoom-in;
 }
 
 /* COLOUR BACK ON HOVER */
