@@ -132,6 +132,7 @@ import { isPhone } from '../breakpoints.js'
 /* PHONE LAYOUT */
 @media (width < 48rem) {
   .hero {
+    height: 100svh;
     min-height: 34rem;
     padding-top: var(--phone-bar-height);
   }
